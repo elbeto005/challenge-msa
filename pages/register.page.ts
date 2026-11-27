@@ -42,14 +42,6 @@ export class RegisterPage {
         await this.page.goto('/register');
     }
 
-    async fillField(locator: Locator, text: string){
-        await locator.fill(text);
-    }
-
-    async click(locator: Locator){
-        await locator.click();
-    }
-
     // Selects the gender radio button by its visible label (e.g. 'Male', 'Female')
     async selectGender(gender: string){
         await this.page.getByRole('radio', { name: gender, exact: true }).check();
@@ -65,6 +57,10 @@ export class RegisterPage {
         await this.confirmPassword.fill(data.confirmPassword);
     }
 
-    // TODO (HomePage): use the account link in the header (shows the user email) to confirm the user is logged in
+    // Fills the registration form and submits it.
+    async registerUser(data: RegisterData){
+        await this.fillRegistrationForm(data);
+        await this.registerBtn.click();
+    }
 
 }
