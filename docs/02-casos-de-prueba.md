@@ -5,24 +5,104 @@
 
 ---
 
+# Registro
+
+## TC-Reg-01: Registrar un usuario nuevo de forma exitosa
+
+| Campo           | Detalle                                                                                                                                                                    |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID              | TC-Reg-01                                                                                                                                                                  |
+| Flujo           | Registro                                                                                                                                                                   |
+| Objetivo        | Validar que un usuario nuevo puede registrarse de forma exitosa                                                                                                            |
+| Tipo            | Positivo                                                                                                                                                                   |
+| Prioridad       | Crítica                                                                                                                                                                    |
+| Suite           | Smoke / Regresión                                                                                                                                                          |
+| Automatizado    | Sí                                                                                                                                                                         |
+| Precondiciones  | Tener acceso al sitio de pruebas, el usuario no tiene sesión iniciada, el email a usar no está registrado, el usuario está en la pantalla /register                        |
+| Datos de prueba | Gender: `Female` / First name: `Maria` / Last name: `Romero` / Email: único por ejecución (por ejemplo `qa.test+<id>@test.com`) / Password y Confirm password: `Test0000.` |
+| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/register                                                |
+
+### Escenario
+
+```gherkin
+Given el usuario está en la pantalla /register
+When selecciona el género "Female"
+And completa los campos "First name", "Last name" y "Email" con datos válidos
+And completa los campos "Password" y "Confirm password" con la misma contraseña
+And presiona el botón "Register"
+Then se muestra el mensaje "Your registration completed"
+And se muestra su email y el link "Log out" en el header
+```
+
+### Ejecución (se completa al correr el caso)
+
+| Campo          | Detalle                                                                                                              |
+| -------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Resultado real | Se muestra el mensaje "Your registration completed" y el header muestra el email del usuario junto al link "Log out" |
+| Estado         | Aprobado                                                                                                             |
+| Fecha          | 27/11/2026                                                                                                           |
+| Evidencia      | N/A                                                                                                                  |
+| Bug asociado   | N/A                                                                                                                  |
+
+---
+
+## TC-Reg-03: Registrarse con un email ya registrado muestra un error
+
+| Campo           | Detalle                                                                                                                                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID              | TC-Reg-03                                                                                                                                                                                           |
+| Flujo           | Registro                                                                                                                                                                                            |
+| Objetivo        | Validar que no se pueda registrar un usuario con un email que ya existe                                                                                                                             |
+| Tipo            | Negativo                                                                                                                                                                                            |
+| Prioridad       | Alta                                                                                                                                                                                                |
+| Suite           | Regresión                                                                                                                                                                                           |
+| Automatizado    | Sí                                                                                                                                                                                                  |
+| Precondiciones  | Tener acceso al sitio de pruebas, contar con un usuario registrado (si no existe, se debe crear uno desde /register), el usuario no tiene sesión iniciada, el usuario está en la pantalla /register |
+| Datos de prueba | Los mismos datos del usuario registrado, incluido su email                                                                                                                                          |
+| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/register                                                                         |
+
+### Escenario
+
+```gherkin
+Given existe un usuario registrado con un email
+And el usuario no tiene sesión iniciada y está en la pantalla /register
+When completa el formulario con el mismo email del usuario registrado
+And presiona el botón "Register"
+Then se muestra el mensaje "The specified email already exists"
+And el usuario permanece en la pantalla /register
+And no se crea un usuario nuevo
+```
+
+### Ejecución (se completa al correr el caso)
+
+| Campo          | Detalle                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------- |
+| Resultado real | Se muestra el mensaje "The specified email already exists" y el registro no se completa |
+| Estado         | Aprobado                                                                                |
+| Fecha          | 27/11/2026                                                                              |
+| Evidencia      | N/A                                                                                     |
+| Bug asociado   | N/A                                                                                     |
+
+---
+
 # Login
 
 ## TC-Login-01: Login exitoso
 
-| Campo           | Detalle                                                                                                                                                            |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ID              | TC-Login-01                                                                                                                                                        |
-| Flujo           | Login                                                                                                                                                              |
-| Objetivo        | Validar que el usuario puede hacer un login exitoso                                                                                                                |
-| Tipo            | Positivo                                                                                                                                                           |
-| Prioridad       | Crítica                                                                                                                                                            |
-| Suite           | Smoke / Regresión                                                                                                                                                  |
-| Automatizado    | Planificado                                                                                                                                                        |
-| Precondiciones  | Tener acceso al sitio de pruebas, el usuario `roberta_001@yopmail.com` está registrado, el usuario no tiene sesión iniciada, el usuario está en la pantalla /login |
-| Datos de prueba | Email: `roberta_001@yopmail.com` / Password: `Test111.`                                                                                                            |
-| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/login                                           |
+| Campo           | Detalle                                                                                                                                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID              | TC-Login-01                                                                                                                                                                                               |
+| Flujo           | Login                                                                                                                                                                                                     |
+| Objetivo        | Validar que el usuario puede hacer un login exitoso                                                                                                                                                       |
+| Tipo            | Positivo                                                                                                                                                                                                  |
+| Prioridad       | Crítica                                                                                                                                                                                                   |
+| Suite           | Smoke / Regresión                                                                                                                                                                                         |
+| Automatizado    | Sí                                                                                                                                                                                                        |
+| Precondiciones  | Tener acceso al sitio de pruebas, contar con un usuario registrado y válido (si no existe, se debe crear uno desde /register), el usuario no tiene sesión iniciada, el usuario está en la pantalla /login |
+| Datos de prueba | Email y password del usuario registrado                                                                                                                                                                   |
+| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/login                                                                                  |
 
-### Pasos
+### Escenario
 
 ```gherkin
 Given el usuario está en la pantalla /login
@@ -43,20 +123,22 @@ And se muestra su email y el link "Log out" en el header
 | Evidencia      | N/A                                                                            |
 | Bug asociado   | N/A                                                                            |
 
+---
+
 ## TC-Login-02: Logout exitoso
 
-| Campo           | Detalle                                                                                                                  |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| ID              | TC-Login-02                                                                                                              |
-| Flujo           | Login                                                                                                                    |
-| Objetivo        | Validar que el usuario puede hacer un logout exitoso                                                                     |
-| Tipo            | Positivo                                                                                                                 |
-| Prioridad       | Crítica                                                                                                                  |
-| Suite           | Smoke / Regresión                                                                                                        |
-| Automatizado    | Planificado                                                                                                              |
-| Precondiciones  | Tener acceso al sitio de pruebas, el usuario `roberta_001@yopmail.com` está registrado, el usuario tiene sesión iniciada |
-| Datos de prueba | Email: `roberta_001@yopmail.com` / Password: `Test111.`                                                                  |
-| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/      |
+| Campo           | Detalle                                                                                                                                                         |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID              | TC-Login-02                                                                                                                                                     |
+| Flujo           | Login                                                                                                                                                           |
+| Objetivo        | Validar que el usuario puede hacer un logout exitoso                                                                                                            |
+| Tipo            | Positivo                                                                                                                                                        |
+| Prioridad       | Crítica                                                                                                                                                         |
+| Suite           | Smoke / Regresión                                                                                                                                               |
+| Automatizado    | Planificado                                                                                                                                                     |
+| Precondiciones  | Tener acceso al sitio de pruebas, contar con un usuario registrado y válido (si no existe, se debe crear uno desde /register), el usuario tiene sesión iniciada |
+| Datos de prueba | Email y password del usuario registrado                                                                                                                         |
+| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/                                             |
 
 ### Escenario
 
@@ -83,18 +165,18 @@ And el link "Log out" cambia a "Log in"
 
 ## TC-Login-03: Login fallido con contraseña incorrecta
 
-| Campo           | Detalle                                                                                                                                                            |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ID              | TC-Login-03                                                                                                                                                        |
-| Flujo           | Login                                                                                                                                                              |
-| Objetivo        | Validar que el usuario no pueda hacer login con una contraseña incorrecta                                                                                          |
-| Tipo            | Negativo                                                                                                                                                           |
-| Prioridad       | Alta                                                                                                                                                               |
-| Suite           | Regresión                                                                                                                                                          |
-| Automatizado    | Planificado                                                                                                                                                        |
-| Precondiciones  | Tener acceso al sitio de pruebas, el usuario `roberta_001@yopmail.com` está registrado, el usuario no tiene sesión iniciada, el usuario está en la pantalla /login |
-| Datos de prueba | Email: `roberta_001@yopmail.com` / Password: `password`                                                                                                            |
-| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/login                                           |
+| Campo           | Detalle                                                                                                                                                                                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ID              | TC-Login-03                                                                                                                                                                                               |
+| Flujo           | Login                                                                                                                                                                                                     |
+| Objetivo        | Validar que el usuario no pueda hacer login con una contraseña incorrecta                                                                                                                                 |
+| Tipo            | Negativo                                                                                                                                                                                                  |
+| Prioridad       | Alta                                                                                                                                                                                                      |
+| Suite           | Regresión                                                                                                                                                                                                 |
+| Automatizado    | Sí                                                                                                                                                                                                        |
+| Precondiciones  | Tener acceso al sitio de pruebas, contar con un usuario registrado y válido (si no existe, se debe crear uno desde /register), el usuario no tiene sesión iniciada, el usuario está en la pantalla /login |
+| Datos de prueba | Email del usuario registrado / Password: una contraseña distinta a la registrada (por ejemplo `password`)                                                                                                 |
+| Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/login                                                                                  |
 
 ### Escenario
 
@@ -132,7 +214,7 @@ And el usuario no inicia sesión
 | Tipo            | Positivo                                                                                                            |
 | Prioridad       | Crítica                                                                                                             |
 | Suite           | Smoke / Regresión                                                                                                   |
-| Automatizado    | Planificado                                                                                                         |
+| Automatizado    | Sí                                                                                                                  |
 | Precondiciones  | Tener acceso al sitio de pruebas, el carrito está vacío                                                             |
 | Datos de prueba | Producto: `14.1-inch Laptop`                                                                                        |
 | Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/ |
@@ -211,7 +293,7 @@ And el valor de "Total" es igual a "Price" x 2
 | Tipo            | Positivo                                                                                                            |
 | Prioridad       | Baja                                                                                                                |
 | Suite           | Regresión                                                                                                           |
-| Automatizado    | No                                                                                                                  |
+| Automatizado    | Sí                                                                                                                  |
 | Precondiciones  | Tener acceso al sitio de pruebas, el carrito tiene el producto `14.1-inch Laptop`                                   |
 | Datos de prueba | Producto: `14.1-inch Laptop`                                                                                        |
 | Ambiente        | Navegador: Google Chrome, Mozilla Firefox. Sistema operativo: macOS 26.7.1. URL: https://demowebshop.tricentis.com/ |
