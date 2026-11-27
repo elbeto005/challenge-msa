@@ -127,7 +127,7 @@ Después de una ejecución, abrir el reporte HTML:
 npx playwright show-report
 ```
 
-Cuando un test falla, Playwright toma una captura de pantalla automáticamente y la adjunta a ese test en el reporte (`screenshot: 'only-on-failure'` en `playwright.config.ts`).
+Cuando un test falla, Playwright toma una captura de pantalla de la página completa automáticamente y la adjunta a ese test en el reporte (`screenshot: 'only-on-failure'` en `playwright.config.ts`).
 
 ## Casos automatizados
 
@@ -145,6 +145,23 @@ Cuando un test falla, Playwright toma una captura de pantalla automáticamente y
 ### Test que falla a propósito
 
 `TC-Cart-13` agrega el mismo producto dos veces y espera que el contador del carrito muestre `(4)` en vez de `(2)`. Falla de forma intencional para mostrar la captura de pantalla en el reporte HTML. Por eso una ejecución completa termina con tests fallidos: es el comportamiento esperado.
+
+Resultado del fallo:
+
+```
+Error: expect(locator).toHaveText(expected) failed
+Expected: "(4)"
+Received: "(2)"
+```
+
+**Evidencia:** las capturas que Playwright tomó automáticamente al fallar están copiadas en [`docs/evidencia`](docs/evidencia). En el header se ve que el carrito muestra `Shopping cart(2)`.
+
+| Navegador | Captura |
+| --------- | ------- |
+| Chromium  | [tc-cart-13-falla-chromium.png](docs/evidencia/tc-cart-13-falla-chromium.png) |
+| Firefox   | [tc-cart-13-falla-firefox.png](docs/evidencia/tc-cart-13-falla-firefox.png) |
+
+![Captura del fallo de TC-Cart-13 en Chromium](docs/evidencia/tc-cart-13-falla-chromium.png)
 
 ## Notas
 
